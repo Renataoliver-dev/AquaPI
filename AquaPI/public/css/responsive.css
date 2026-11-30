@@ -1,0 +1,20 @@
+/* Pontos de quebra para tablet e celular. */
+@media (max-width: 850px) {
+  .hero-inner, .order-layout { grid-template-columns: 1fr; }
+  .hero h1 { max-width: 13ch; }
+  .hero-photo img { aspect-ratio: 1.8; }
+  .topbar-inner { flex-wrap: wrap; padding-block: .65rem; }
+  .topbar nav { order: 3; width: 100%; flex-wrap: wrap; }
+  .panel-grid { grid-template-columns: 1fr; }
+  .metrics { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+@media (max-width: 580px) {
+  .wrap { width: calc(100% - 2rem); }
+  .cards { grid-template-columns: 1fr; }
+  .metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .footer-inner { flex-wrap: wrap; }
+  .top-assistant { display: none; }
+  .hero-photo figcaption { inset: auto .5rem .5rem; }
+  .photo-dot { display: none; }
+}

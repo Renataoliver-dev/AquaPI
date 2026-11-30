@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="AquaPI, protótipo de monitoramento da qualidade da água em viveiros de camarão.">
+  <title>AquaPI | Monitoramento de viveiros</title>
+  <link rel="icon" href="/img/marca.webp">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/layout.css">
+  <link rel="stylesheet" href="/css/components.css">
+  <link rel="stylesheet" href="/css/responsive.css">
+  <script type="module" src="/js/main.js"></script>
+</head>
+<body>
+  <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="#inicio"><img src="/img/marca.webp" alt="" width="43" height="43"><span>Aqua<strong>PI</strong></span></a>
+      <nav aria-label="Menu principal">
+        <a href="#inicio">Início</a><a href="#solucao">A solução</a><a href="#painel">Painel</a><a href="#planos">Planos</a><a href="#pedidos">Pedidos</a>
+      </nav>
+      <button class="button secondary top-assistant" type="button" data-chat>Abrir assistente</button>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <section class="hero" id="inicio" aria-labelledby="titulo">
+      <div class="wrap hero-inner">
+        <div class="hero-copy">
+          <p class="eyebrow">Carcinicultura · Cajueiro da Praia, PI</p>
+          <h1 id="titulo">Monitore seus viveiros. <em>Antecipe riscos.</em></h1>
+          <p>O AquaPI reúne medições da água, previsões de oxigênio e alertas em um painel para quem trabalha com criação de camarão.</p>
+          <div class="actions">
+            <a class="button primary" href="#painel">Explorar painel</a>
+            <a class="button hero-link" href="#solucao">Conhecer a solução</a>
+          </div>
+        </div>
+        <figure class="hero-photo">
+          <img src="/img/viveiros.webp" alt="Imagem ilustrativa aérea de viveiros costeiros cercados por vegetação" width="1500" height="1000" fetchpriority="high">
+          <figcaption><span class="photo-dot"></span> Viveiros de camarão <small>Imagem ilustrativa</small></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="wrap section" id="solucao" aria-labelledby="solucao-titulo">
+      <p class="eyebrow">A solução</p>
+      <h2 id="solucao-titulo">O que acontece entre as medições?</h2>
+      <p class="intro">O oxigênio dissolvido pode cair durante a madrugada, quando o viveiro fica horas sem uma nova leitura. O AquaPI demonstra como um painel pode ajudar a equipe a identificar esse risco com antecedência.</p>
+      <div class="cards">
+        <article class="card"><span class="feature-icon" aria-hidden="true">◎</span><h3>Acompanhar</h3><p>Veja oxigênio, temperatura, pH, salinidade e amônia por viveiro.</p></article>
+        <article class="card"><span class="feature-icon" aria-hidden="true">◈</span><h3>Antecipar</h3><p>Explore um cenário de queda do oxigênio com previsões e alertas simulados.</p></article>
+        <article class="card"><span class="feature-icon" aria-hidden="true">≡</span><h3>Registrar</h3><p>Salve leituras manuais e acompanhe as etapas do ciclo de cultivo.</p></article>
+      </div>
+    </section>
+
+    <section class="panel-section" id="painel" aria-labelledby="painel-titulo">
+      <div class="wrap section">
+        <p class="eyebrow">Demonstração interativa</p>
+        <h2 id="painel-titulo">Painel da fazenda</h2>
+        <p class="intro">Explore três viveiros fictícios e experimente registrar uma leitura.</p>
+        <div class="dashboard">
+          <div class="panel-head">
+            <div><h3>Fazenda Costa do Piauí</h3><p>Cajueiro da Praia · Engorda</p></div>
+            <div class="actions">
+              <label class="pond-picker">Viveiro <select id="viveiro"><option value="1">Viveiro 01</option><option value="2">Viveiro 02</option><option value="3">Viveiro 03</option></select></label>
+              <button class="button primary" id="nova-leitura" type="button">Nova leitura</button>
+            </div>
+          </div>
+          <div class="metrics" id="medidas"></div>
+          <div class="panel-grid">
+            <article class="panel-card">
+              <h4>Oxigênio nas próximas horas</h4>
+              <p class="subtle">Projeção simulada em mg/L</p>
+              <div id="grafico" class="chart"></div>
+            </article>
+            <article class="panel-card">
+              <h4>Alertas do viveiro</h4>
+              <div id="alerta"></div>
+            </article>
+          </div>
+          <details>
+            <summary>Histórico de leituras manuais</summary>
+            <div class="table-scroll" id="historico" aria-live="polite"></div>
+          </details>
+          <details>
+            <summary>Balanço do ciclo demonstrativo</summary>
+            <ol class="cycle">
+              <li>Preparo</li><li>Pós-larvas</li><li>Berçário</li><li aria-current="step">Engorda</li><li>Despesca</li><li>Venda</li><li>Vazio sanitário</li>
+            </ol>
+            <p class="subtle">Ciclo em andamento, no estágio de engorda.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap section" id="planos" aria-labelledby="planos-titulo">
+      <p class="eyebrow">Catálogo demonstrativo</p>
+      <h2 id="planos-titulo">Planos AquaPI</h2>
+      <p class="intro">Escolha um pacote para testar o fluxo de contratação. Os valores são fictícios e a solicitação é gratuita.</p>
+      <div class="cards" id="catalogo" aria-live="polite"><p>Carregando planos…</p></div>
+    </section>
+
+    <section class="order-section" id="pedidos" aria-labelledby="pedidos-titulo">
+      <div class="wrap section order-layout">
+        <div><p class="eyebrow">Pedidos</p><h2 id="pedidos-titulo">Consulte sua solicitação</h2><p class="intro">Use o protocolo recebido no cadastro e o mesmo e-mail fictício para consultar ou cancelar o pedido.</p></div>
+        <form id="consulta" class="card stacked">
+          <label>Protocolo <input name="id" type="number" min="1" max="9007199254740991" required></label>
+          <label>E-mail <input name="email" type="email" maxlength="160" autocomplete="off" placeholder="exemplo@example.com" required></label>
+          <div class="actions">
+            <button class="button primary" type="submit">Consultar</button>
+            <button class="button secondary" id="cancelar-pedido" type="button" hidden>Cancelar pedido</button>
+          </div>
+          <p class="feedback" role="status"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <a class="brand" href="#inicio"><img src="/img/marca.webp" width="40" height="40" alt=""><span>Aqua<strong>PI</strong></span></a>
+      <p>Projeto acadêmico · AV3 Desenvolvimento Web para IA e Banco de Dados · PIT</p>
+      <a href="#inicio">Voltar ao início</a>
+    </div>
+  </footer>
+  <button class="button primary floating" type="button" data-chat><span aria-hidden="true">◌</span> Falar com a Lia</button>
+
+  <dialog id="pedido-dialog" aria-labelledby="pedido-titulo">
+    <div class="dialog-head"><h2 id="pedido-titulo">Solicitar plano</h2><button class="close" type="button" data-close aria-label="Fechar">×</button></div>
+    <p id="plano-escolhido" class="subtle"></p>
+    <form id="pedido" class="stacked">
+      <label>Nome fictício <input name="nome" minlength="2" maxlength="80" required></label>
+      <label>E-mail fictício <input name="email" type="email" maxlength="160" placeholder="exemplo@example.com" required></label>
+      <button class="button primary" type="submit">Gerar pedido simulado</button>
+      <p class="feedback" role="status"></p>
+      <button class="button secondary" id="ver-pedido" type="button" hidden>Ir para consulta</button>
+    </form>
+  </dialog>
+
+  <dialog id="leitura-dialog" aria-labelledby="leitura-titulo">
+    <div class="dialog-head"><h2 id="leitura-titulo">Nova leitura manual</h2><button class="close" type="button" data-close aria-label="Fechar">×</button></div>
+    <p id="leitura-local" class="subtle"></p>
+    <form id="leitura" class="stacked">
+      <label>Oxigênio (mg/L) <input name="oxigenio" type="number" inputmode="decimal" min="0" max="30" step="0.01" required></label>
+      <label>Temperatura (°C) <input name="temperatura" type="number" inputmode="decimal" min="0" max="55" step="0.01" required></label>
+      <label>pH <input name="ph" type="number" inputmode="decimal" min="0" max="14" step="0.01" required></label>
+      <label>Salinidade (ppt) <input name="salinidade" type="number" inputmode="decimal" min="0" max="80" step="0.01" required></label>
+      <label>Amônia (mg/L) <input name="amonia" type="number" inputmode="decimal" min="0" max="50" step="0.01" required></label>
+      <button class="button primary" type="submit">Salvar leitura</button>
+      <p class="feedback" role="status"></p>
+    </form>
+  </dialog>
+
+  <dialog id="chat-dialog" aria-labelledby="chat-titulo">
+    <div class="dialog-head"><div><h2 id="chat-titulo">Lia · Assistente AquaPI</h2><p class="subtle" id="chat-modo">Suporte ao AquaPI</p></div><button class="close" type="button" data-close aria-label="Fechar">×</button></div>
+    <div class="chat-log" id="chat-log" role="log" aria-label="Conversas com a Lia"><p>Olá, sou a Lia! Posso ajudar com planos, pedidos e leituras de água.</p></div>
+    <div class="chat-sugestoes" aria-label="Perguntas sugeridas">
+      <button type="button">Como solicito um plano?</button><button type="button">Onde salvo uma leitura?</button>
+    </div>
+    <form id="chat-form" class="stacked">
+      <label>Mensagem <input name="mensagem" maxlength="500" required placeholder="Digite sua dúvida sobre o AquaPI"></label>
+      <button type="submit" class="button primary">Enviar</button>
+    </form>
+  </dialog>
+</body>
+</html>
