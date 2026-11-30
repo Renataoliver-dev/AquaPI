@@ -1,0 +1,42 @@
+/* Identidade, tipografia e elementos nativos. */
+:root {
+  color-scheme: light;
+  --navy: #102d3e;
+  --deep: #082c37;
+  --ink: #163643;
+  --muted: #4a616b;
+  --accent: #076e68;
+  --mint: #a9ebce;
+  --line: #dbe7e5;
+  --paper: #fff;
+  --wash: #f1f7f6;
+  --radius: 18px;
+  font: 100%/1.5 "Segoe UI", system-ui, sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; }
+h1, h2, h3, h4, p, figure { margin: 0; }
+h1, h2, h3, h4 { line-height: 1.14; letter-spacing: -.025em; }
+h2 { font-size: clamp(2.05rem, 4vw, 3.25rem); }
+h3 { font-size: 1.28rem; }
+h4 { font-size: 1.1rem; }
+a { color: inherit; }
+img { display: block; max-width: 100%; }
+button, input, select { font: inherit; }
+button, summary { cursor: pointer; }
+:focus-visible { outline: 3px solid #d4652b; outline-offset: 4px; }
+[hidden] { display: none !important; }
+section[id] { scroll-margin-top: 1rem; }
+
+.skip {
+  position: absolute;
+  left: 1rem;
+  top: -5rem;
+  z-index: 10;
+  background: white;
+  padding: .65rem 1rem;
+}
+.skip:focus { top: .5rem; }
