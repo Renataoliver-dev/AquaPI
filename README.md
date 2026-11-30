@@ -11,7 +11,7 @@ Protótipo acadêmico de monitoramento da qualidade da água em viveiros de cama
 - Antonio Hélio
 - Renata Oliveira
 
-## Rodar no VS Code
+## Para rodar no VS Code:
 
 Instale o **Node.js 24 LTS**. Extraia o ZIP e abra a pasta **AquaPI** no VS Code. No terminal integrado, execute:
 
