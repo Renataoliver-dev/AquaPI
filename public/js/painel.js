@@ -9,9 +9,25 @@ const medidas = [
   ['oxigenio', 'Oxigênio', 'mg/L'], ['temperatura', 'Temperatura', '°C'],
   ['ph', 'pH', ''], ['salinidade', 'Salinidade', 'ppt'], ['amonia', 'Amônia', 'mg/L']
 ];
+const colunasHistorico = ['Horário', ...medidas.map(([, rotulo, unidade]) => unidade ? `${rotulo} (${unidade})` : rotulo)];
 const horas = ['18h', '20h', '22h', '00h', '02h', '06h'];
 const formato = new Intl.NumberFormat('pt-BR', { maximumFractionDigits: 2 });
 const data = new Intl.DateTimeFormat('pt-BR', { dateStyle: 'short', timeStyle: 'short' });
+
+function baixarHistorico(viveiro, leituras) {
+  const linhas = leituras.map(registro => [
+    data.format(new Date(registro.criado_em)),
+    ...medidas.map(([chave]) => String(registro[chave]).replace('.', ','))
+  ]);
+  const csv = [colunasHistorico, ...linhas].map(linha => linha.join(';')).join('\r\n');
+  const arquivo = new Blob(['\uFEFF', csv, '\r\n'], { type: 'text/csv;charset=utf-8' });
+  const url = URL.createObjectURL(arquivo);
+  const link = elemento('a');
+  link.href = url;
+  link.download = `leituras-viveiro-${String(viveiro).padStart(2, '0')}.csv`;
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
 
 export function iniciarPainel() {
   const seletor = document.querySelector('#viveiro');
@@ -81,14 +97,14 @@ export function iniciarPainel() {
     alertas.append(botao);
   }
 
-  function desenharHistorico(leituras) {
+  function desenharHistorico(viveiro, leituras) {
     if (!leituras.length) {
       historico.replaceChildren(elemento('p', 'Nenhuma leitura manual registrada para este viveiro.', 'subtle'));
       return;
     }
     const tabela = elemento('table');
     const cabecalho = tabela.createTHead().insertRow();
-    for (const nome of ['Horário', ...medidas.map(([, rotulo, unidade]) => unidade ? rotulo + ' (' + unidade + ')' : rotulo)]) {
+    for (const nome of colunasHistorico) {
       const th = elemento('th', nome);
       th.scope = 'col';
       cabecalho.append(th);
@@ -99,7 +115,10 @@ export function iniciarPainel() {
       linha.insertCell().textContent = data.format(new Date(registro.criado_em));
       for (const [chave] of medidas) linha.insertCell().textContent = formato.format(registro[chave]);
     }
-    historico.replaceChildren(tabela);
+    const baixar = elemento('button', 'Baixar histórico em CSV', 'button secondary');
+    baixar.type = 'button';
+    baixar.addEventListener('click', () => baixarHistorico(viveiro, leituras));
+    historico.replaceChildren(baixar, tabela);
   }
 
   async function carregar() {
@@ -112,7 +131,7 @@ export function iniciarPainel() {
     try {
       const leituras = await api('leituras?viveiro=' + id);
       if (pedido !== revisao) return;
-      desenharHistorico(leituras);
+      desenharHistorico(id, leituras);
       if (leituras.length) desenharMedidas(leituras[0]);
     } catch {
       if (pedido === revisao) historico.replaceChildren(elemento('p', 'Não foi possível carregar o histórico.'));
